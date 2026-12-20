@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "Detection Limits and Quantile Scores for Serum Per- and Polyfluoroalkyl Substances and Body Mass Index in the National Health and Nutrition Examination Survey"
+message: "If you use this code, please cite the Letter and this repository."
+authors:
+  - family-names: Msemakweli
+    given-names: January G.
+    affiliation: Department of Epidemiology, Johns Hopkins Bloomberg School of Public Health
+license: MIT
