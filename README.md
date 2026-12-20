@@ -1,10 +1,8 @@
-# PFAS quantile scores under detection limits
+# Detection Limits and Quantile Scores for Serum Per- and Polyfluoroalkyl Substances and Body Mass Index in the National Health and Nutrition Examination Survey
 
-Analysis code for the Letter:
+Analysis code for the NHANES PFAS quantile-score study.
 
-## Detection Limits and Quantile Scores for Serum Per- and Polyfluoroalkyl Substances and Body Mass Index in the National Health and Nutrition Examination Survey
-
-The Letter asks whether qgcomp-style quantile scores stay identified when
+This analysis asks whether qgcomp-style quantile scores stay identified when
 serum PFAS values fall below the limit of detection (LOD), and whether a
 collapsed score changes an illustrative BMI contrast.
 
@@ -17,7 +15,7 @@ collapsed score changes an illustrative BMI contrast.
 | Table 1B and Figure 1B | `R/04_table1b_bmi.R` | `output/table1b_bmi.csv` |
 | Figure 1 | `R/05_figure1.R` | `output/figure1_identification_bmi.tif` |
 
-## Locked analysis choices
+## Analysis choices
 
 - Cycles, kept separate: 2015-2016 (`PFAS_I`), 2017-2018 (`PFAS_J`), August 2021-August 2023 (`PFAS_L`)
 - Primary panel: total PFOA, total PFOS, PFHxS, PFNA
@@ -33,7 +31,7 @@ Race, education, and poverty enter the MICE predictors. The BMI model does
 not adjust for them. The three arms are therefore not comparable on
 confounder content.
 
-## Reproduce the Letter
+## Reproduce the analysis
 
 R 4.5.3 was used, with haven 2.5.5, survey 4.5, mitools 2.4, mice 3.19.0,
 qgcomp 2.18.10, ggplot2, patchwork, and ragg. Lean 4.37.1 checks the share
@@ -61,8 +59,3 @@ Each script can also be run alone after the CDC files are in `data/raw/`.
 
 See `data/README.md` for CDC URLs and SHA-256 hashes. The XPT files are
 public and are not stored in git.
-
-## What this repository does not contain
-
-Manuscript drafts, the cover letter, and earlier supporting-cycle screens
-stay outside this public code folder.

@@ -1,25 +1,22 @@
 /-
-Supporting formalization.
 Discrete quantile scoring under left-censoring.
 
-This file states the scoring rule the paper recommends, including the
-bin-collapse condition. It is a mathematical claim about counts and
-quantile cuts.
+This file states the scoring rule, including the bin-collapse
+condition. It is a mathematical claim about counts and quantile cuts.
 
 Checker: Lean 4, no Mathlib.
-Default locked bin count: q = 4, so 1/q = 0.25.
+Default bin count: q = 4, so 1/q = 0.25.
 
 Quantile convention used here: the inverse empirical CDF.
 The order statistic for probability j/q is the ceiling of j*n/q.
 Under that convention, k/n >= 1/q if and only if the first interior
 cut equals the fill. The NHANES tabulations used R type-7 quantiles
-as an operational bin count; those counts agreed with this share rule
-on the files already checked.
+as the operational bin count.
 -/
 
 namespace QuantileCollapse
 
-/-- Locked default number of quantile bins. -/
+/-- Default number of quantile bins. -/
 def qDefault : Nat := 4
 
 /--
@@ -134,7 +131,7 @@ def recommendedStatus (k n q : Nat) : ScoreStatus :=
     ScoreStatus.collapsedUnidentified
 
 /--
-Mixture rule: the locked mixture is the sum of compound quantile
+Mixture rule: the mixture is the sum of compound quantile
 scores. The mixture score is identified only when every component
 score is identified.
 -/
@@ -169,13 +166,12 @@ What a proof assistant is asked to verify
    component satisfies identified k n q.
 
 6. `q_eq_four_threshold`:
-   with the locked default q = 4, collapse is k * 4 >= n, that is,
+   with the default q = 4, collapse is k * 4 >= n, that is,
    the below-LOD share reaches or exceeds 0.25.
 
 The checker is not asked to verify NHANES estimates, BMI models, or
 any software implementation. Rank tie-break and multiple imputation
-are supporting contrasts. They are not the locked primary mixture
-definition.
+are additional contrasts. They are not the primary mixture definition.
 -/
 
 theorem identified_iff_not_collapses

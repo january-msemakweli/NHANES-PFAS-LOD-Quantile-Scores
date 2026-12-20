@@ -1,6 +1,6 @@
 # NHANES source files
 
-The Letter uses public CDC files only. Download them with:
+This analysis uses public CDC files only. Download them with:
 
 ```r
 Rscript R/01_download_nhanes.R
@@ -20,7 +20,7 @@ Files are stored in `data/raw/` and are not committed to git.
 | DEMO_L.xpt | 2021-2023 | <https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.xpt> |
 | BMX_L.xpt | 2021-2023 | <https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BMX_L.xpt> |
 
-SHA-256 hashes of the files used for the Letter:
+SHA-256 hashes of the files used in this analysis:
 
 ```text
 9300a168ed718bbcc3a002fc5a0d7ba0d141b3a134576f70d3fcd3ae9c6feb17  PFAS_I.xpt

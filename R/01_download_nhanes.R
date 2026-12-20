@@ -1,4 +1,4 @@
-# Download the public CDC NHANES files used in the Letter.
+# Download the public CDC NHANES files used in this analysis.
 # Existing files in data/raw are kept.
 
 if (!exists("repo_root")) {
