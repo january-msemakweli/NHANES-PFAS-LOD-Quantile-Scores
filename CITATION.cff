@@ -5,4 +5,8 @@ authors:
   - family-names: Msemakweli
     given-names: January G.
     affiliation: Department of Epidemiology, Johns Hopkins Bloomberg School of Public Health
+    orcid: "https://orcid.org/0009-0007-6743-8479"
 license: MIT
+doi: 10.5281/zenodo.25465138
+repository-code: "https://github.com/january-msemakweli/NHANES-PFAS-LOD-Quantile-Scores"
+date-released: 2026-12-20

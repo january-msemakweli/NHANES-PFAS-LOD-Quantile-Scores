@@ -59,3 +59,16 @@ Each script can also be run alone after the CDC files are in `data/raw/`.
 
 See `data/README.md` for CDC URLs and SHA-256 hashes. The XPT files are
 public and are not stored in git.
+
+## Citation
+
+If you use the code, cite this archive:
+
+Msemakweli JG. Detection Limits and Quantile Scores for Serum
+Per- and Polyfluoroalkyl Substances and Body Mass Index in the
+National Health and Nutrition Examination Survey: analysis code.
+Zenodo. 2026. <https://doi.org/10.5281/zenodo.25465138>
+
+## License
+
+MIT. See `LICENSE`.

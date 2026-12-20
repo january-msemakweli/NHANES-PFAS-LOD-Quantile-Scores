@@ -1,0 +1,36 @@
+{
+  "title": "Detection Limits and Quantile Scores for Serum Per- and Polyfluoroalkyl Substances and Body Mass Index in the National Health and Nutrition Examination Survey: analysis code",
+  "description": "Analysis code, Lean share-rule check, and derived Table 1 and Figure 1 outputs for quantile scores of serum PFAS under NHANES detection limits. Public CDC XPT files are downloaded at runtime and are not redistributed.",
+  "upload_type": "software",
+  "publication_date": "2026-12-20",
+  "creators": [
+    {
+      "name": "Msemakweli, January G.",
+      "affiliation": "Department of Epidemiology, Johns Hopkins Bloomberg School of Public Health",
+      "orcid": "0009-0007-6743-8479"
+    }
+  ],
+  "keywords": [
+    "NHANES",
+    "PFAS",
+    "limit of detection",
+    "quantile scores",
+    "body mass index"
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/january-msemakweli/NHANES-PFAS-LOD-Quantile-Scores",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://wwwn.cdc.gov/nchs/nhanes/",
+      "relation": "requires",
+      "resource_type": "dataset",
+      "scheme": "url"
+    }
+  ]
+}
