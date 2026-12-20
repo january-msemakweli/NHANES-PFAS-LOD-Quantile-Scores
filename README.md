@@ -21,11 +21,16 @@ collapsed score changes an illustrative BMI contrast.
 - Primary panel: total PFOA, total PFOS, PFHxS, PFNA
 - Secondary panel: PFDeA, PFUA, Me-PFOSA-AcOH
 - Quantile scores use unweighted type-7 cuts and `q = 4`
-- A score collapses when the below-LOD share reaches or exceeds `1/q = 0.25`
+- Under inverse empirical CDF cuts, a score is unidentified when the
+  below-LOD share reaches or exceeds `1/q = 0.25`
+- Under type-7 cuts, the filled score loses levels only after that share
+  passes `1/q` by a margin that depends on n. On these files the type-7
+  bin counts matched the `1/q` rule
 - BMI model: adults 20 years and older, survey weights, adjusted for age and sex
 - Three score arms: collapsed CDC fill, rank tie-break, truncated MICE
 - Rank and MICE seed: `20261219`
 - Full-range contrast: per-unit coefficient times mixture levels minus 1
+- Full-range intervals: per-unit intervals times mixture levels minus 1
 
 Race, education, and poverty enter the MICE predictors. The BMI model does
 not adjust for them. The three arms are therefore not comparable on
@@ -67,7 +72,7 @@ If you use the code, cite this archive:
 Msemakweli JG. Detection Limits and Quantile Scores for Serum
 Per- and Polyfluoroalkyl Substances and Body Mass Index in the
 National Health and Nutrition Examination Survey: analysis code.
-Zenodo. 2026. <https://doi.org/10.5281/zenodo.25465138>
+Zenodo. 2026. <https://doi.org/10.5281/zenodo.25465574>
 
 ## License
 
