@@ -32,9 +32,8 @@ collapsed score changes an illustrative BMI contrast.
 - Full-range contrast: per-unit coefficient times mixture levels minus 1
 - Full-range intervals: per-unit intervals times mixture levels minus 1
 
-Race, education, and poverty enter the MICE predictors. The BMI model does
-not adjust for them. The three arms are therefore not comparable on
-confounder content.
+MICE predictors are the other secondary PFAS, BMI, age, sex, household
+size, and the PFAS weight. Race, education, and poverty are not used.
 
 ## Reproduce the analysis
 
@@ -72,7 +71,7 @@ If you use the code, cite this archive:
 Msemakweli JG. Detection Limits and Quantile Scores for Serum
 Per- and Polyfluoroalkyl Substances and Body Mass Index in the
 National Health and Nutrition Examination Survey: analysis code.
-Zenodo. 2026. <https://doi.org/10.5281/zenodo.25465574>
+Zenodo. 2026. <https://doi.org/10.5281/zenodo.25468718>
 
 ## License
 

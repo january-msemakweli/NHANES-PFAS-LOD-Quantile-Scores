@@ -62,8 +62,8 @@ read_outcome <- function(demo_file, bmx_file, data_dir, reader, to_num) {
   demo <- reader(file.path(data_dir, demo_file))
   bmx <- reader(file.path(data_dir, bmx_file))
   demo_keep <- c(
-    "SEQN", "RIDAGEYR", "RIAGENDR", "RIDRETH3", "DMDEDUC2",
-    "INDFMPIR", "DMDHHSIZ", "SDMVPSU", "SDMVSTRA"
+    "SEQN", "RIDAGEYR", "RIAGENDR", "DMDHHSIZ",
+    "SDMVPSU", "SDMVSTRA"
   )
   missing_demo <- setdiff(demo_keep, names(demo))
   if (length(missing_demo) > 0) {
@@ -78,9 +78,6 @@ read_outcome <- function(demo_file, bmx_file, data_dir, reader, to_num) {
   out$SEQN <- to_num(out$SEQN)
   out$RIDAGEYR <- to_num(out$RIDAGEYR)
   out$RIAGENDR <- to_num(out$RIAGENDR)
-  out$RIDRETH3 <- to_num(out$RIDRETH3)
-  out$DMDEDUC2 <- to_num(out$DMDEDUC2)
-  out$INDFMPIR <- to_num(out$INDFMPIR)
   out$DMDHHSIZ <- to_num(out$DMDHHSIZ)
   out$BMXBMI <- to_num(out$BMXBMI)
   out$SDMVPSU <- to_num(out$SDMVPSU)
@@ -108,8 +105,6 @@ preserve_rng <- function(expr) {
 
 impute_secondary_mice <- function(
     dat0, compounds, lods, m_imp, maxit, seed, clip_fun) {
-  educ <- dat0$DMDEDUC2
-  educ[educ %in% c(7, 9)] <- NA_real_
   imp <- data.frame(
     PFDeA = ifelse(
       dat0[[compounds$PFDeA["flag"]]] == 1,
@@ -128,9 +123,6 @@ impute_secondary_mice <- function(
     ),
     RIDAGEYR = dat0$RIDAGEYR,
     RIAGENDR = factor(dat0$RIAGENDR),
-    RIDRETH3 = factor(dat0$RIDRETH3),
-    DMDEDUC2 = factor(educ, levels = 1:5, ordered = TRUE),
-    INDFMPIR = dat0$INDFMPIR,
     DMDHHSIZ = dat0$DMDHHSIZ,
     BMXBMI = dat0$BMXBMI,
     wt = dat0$wt
@@ -140,8 +132,6 @@ impute_secondary_mice <- function(
   meth["PFDeA"] <- "leftcenslognorm"
   meth["PFUA"] <- "leftcenslognorm"
   meth["MeFOSAA"] <- "leftcenslognorm"
-  if (anyNA(imp$DMDEDUC2)) meth["DMDEDUC2"] <- "polr"
-  if (anyNA(imp$INDFMPIR)) meth["INDFMPIR"] <- "pmm"
   pred <- mice::make.predictorMatrix(imp)
   lod <- c(
     PFDeA = unname(lods[["PFDeA"]]),
@@ -149,9 +139,6 @@ impute_secondary_mice <- function(
     MeFOSAA = unname(lods[["MeFOSAA"]]),
     RIDAGEYR = NA_real_,
     RIAGENDR = NA_real_,
-    RIDRETH3 = NA_real_,
-    DMDEDUC2 = NA_real_,
-    INDFMPIR = NA_real_,
     DMDHHSIZ = NA_real_,
     BMXBMI = NA_real_,
     wt = NA_real_
